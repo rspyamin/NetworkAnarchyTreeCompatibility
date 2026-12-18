@@ -1,0 +1,61 @@
+Validation date: 2026-10-29 (America/New_York)
+
+Release:
+  NetworkAnarchyTreeCompatibility.dll 1.0.0.0
+  SHA-256: 5c194a4e6cf8d4bc25ecfb7bb66eccb6906f9399a84eae7039cbd4e55b845a1f
+  Compiler: .NET SDK 8.0.427 Roslyn, C# 5, no standard library auto-reference
+  Target references: installed Cities: Skylines 1 .NET 3.5-era game assemblies
+  Output: AnyCPU managed library, CLR v2.0.50727 metadata
+  Runtime dependency: installed CitiesHarmony.Harmony 2.0.4.0 and CitiesHarmony.API
+  Build: PASS, no compiler errors or warnings
+
+Installed binary API/metadata audit:
+  NetworkAnarchy 3.2.6.39655 and TreeControl 1.0.1.0: PASS
+  NA overlap prefix signatures: PASS
+  TC network overlap callback and terrain-ready field: PASS
+  Unique game CalculateTree / AfterTerrainUpdated targets: PASS
+  CLR v2 / legacy references / AnyCPU: PASS
+  No .NET 8 references in release: PASS
+  No ReleaseTree call in release: PASS
+  Original referenced input DLL hashes unchanged through build: PASS
+
+Synthetic integration test (actual companion source, real Harmony 2.3.3,
+Intel .NET 8.0.33 under Rosetta, simplified game and mod fixtures):
+  Build: PASS, zero warnings and errors
+  Companion registered before original mod patches: PASS
+    48 matrix cases; preservation, load query, terrain, exceptions, disable
+  Companion registered after original mod patches: PASS
+    48 matrix cases; preservation, load query, terrain, exceptions, disable
+
+Matrix dimensions:
+  NA collision off/on
+  Global Tree Anarchy off/on
+  Individual tree anarchy flag off/on
+  Road overlap absent/present
+  Current tool NetTool / BuildingTool / MoveItTool
+
+Separate checks:
+  Road removal restores preserved tree state
+  Building-only overlap does not revoke an individual tree flag
+  Load-time query sees geometry with collision disabled
+  Terrain callback sees geometry with collision disabled
+  Nested scopes restore after an exception
+  Disabling companion restores original mod behavior
+
+Limits:
+  The harness is not Cities: Skylines and uses a different Harmony runtime.
+  ARM64 test-runtime patching was unsupported; tests ran as Intel instead.
+  Sandboxed multi-project MSBuild stalled; single-worker build succeeded.
+  The original build checks did not test Unity rendering or real gameplay.
+  Subsequent user-reported testing on macOS confirmed road/building collision
+  placement, tree hiding and restoration, Tree Anarchy toggles, bridges,
+  tunnels, Move It building/road/individual-tree operations, repeated toggles,
+  and continued gameplay with the local companion enabled.
+  Prop Anarchy was enabled during those tests.
+  Full save/reload preservation, park counters, Prop Anarchy off behavior,
+  and all Building Control options have not been confirmed.
+  Windows and Linux runtime behavior has not been tested.
+
+See README.md for installation, preservation settings, manual acceptance
+tests, and rollback. See build-report.json in the source workspace for
+input and source hashes.

@@ -1,0 +1,47 @@
+Suggested title:
+Network Anarchy / Tree Control Compatibility 1.0 [Experimental]
+
+Suggested description (Steam Workshop BBCode):
+
+[h1]Network Anarchy / Tree Control Compatibility[/h1]
+A small companion for Cities: Skylines 1, Network Anarchy 3.2.6, and Tree Control 1.0.1. It restores tree overlap checks so independent trees can hide beneath roads when Tree Anarchy is off, while Network Anarchy's collision toggle can still allow road placement through buildings.
+
+This is an unofficial compatibility companion, not a replacement for either original mod. Keep both originals enabled.
+
+[h2]Required items[/h2]
+- Network Anarchy 3.2.6: https://steamcommunity.com/sharedfiles/filedetails/?id=2862881785
+- Tree Control 1.0.1 (the original Workshop item)
+- Harmony (the dependency used by the original mods)
+Add all three original items through the Workshop page's Required Items controls. Their names in this description do not create dependency links automatically.
+
+[h2]Behavior[/h2]
+- Tree Anarchy OFF: overlapping independent trees can hide and return after road removal.
+- Tree Anarchy ON: retains Tree Control's anarchy behavior.
+- Network collision restrictions remain controlled by Network Anarchy.
+- No tree deletion calls and no companion-specific save format.
+- With the road tool active and Tree Anarchy off, individual tree anarchy flags may be cleared for trees overlapping networks. Tree Control can persist those changes if you save.
+
+[h2]Before loading[/h2]
+Set Tree Control's load-time action for trees overlapping networks to Hide to preserve trees. The companion does not override Delete. Previously deleted trees cannot be recovered.
+If you installed an earlier local copy, quit the game and move that folder outside Addons/Mods before enabling the Workshop copy. Install only one copy.
+
+[h2]Testing and scope[/h2]
+User-tested on macOS with Network Anarchy 3.2.6, Tree Control 1.0.1, Prop Control 1.0.1, Building Control 1.1.3, and Move It. Reported passes include collision placement, tree hiding/restoration, bridges, tunnels, Move It operations, repeated toggles, and continued gameplay. Prop Anarchy was enabled during these tests.
+Windows/Linux and every mod combination are untested. Full save/reload preservation and complete prop/building option coverage remain unconfirmed. This is experimental; keep a pre-test save.
+The companion checks NA/TC assembly versions and refuses to apply to unsupported versions. Check Player.log for [NA Tree Compatibility] Applied or Not applied.
+This is not an asset-loading or memory-usage fix.
+
+[h2]Removal[/h2]
+Quit the game, disable/unsubscribe from this companion, and restart. Keep the original mods. Disabling does not reverse individual tree flags already persisted by Tree Control; restore a pre-test save if needed.
+
+[h2]License and credits[/h2]
+MIT license. Thanks to the Network Anarchy, Tree Control, and CitiesHarmony authors. Original license notices are included. Only the companion DLL is distributed; no game or original mod DLLs are bundled. Source is supplied in the separate source archive; add a public source link here when available.
+
+Publisher checklist (not part of the description):
+1. Use the packaged NetworkAnarchyTreeCompatibility folder as content, not the ZIP itself.
+2. Keep license notices and documentation with the DLL. Do not upload diagnostics, backups, disabled mods, game assemblies, or test fixtures.
+3. Publish initially with Private visibility for a subscription test.
+4. Add the original mods and Harmony as Required Items and add a source-code link.
+5. Prepare a preview image showing the tree behavior and supported versions.
+6. Test the subscribed copy with the local duplicate moved outside Addons/Mods.
+7. Change visibility to Public after reviewing the listing and test results.
